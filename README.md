@@ -12,9 +12,23 @@ This project analyzes developer survey responses to uncover patterns in:
 - Job satisfaction and its relationship to remote work
 - Developer role demographics and career paths
 
+## Features
+
+The dashboard provides interactive graphs where users can hover over a certain point to view exact values.
+
+<img width="1915" height="895" alt="Image" src="https://github.com/user-attachments/assets/50e995b0-3e80-45d5-9287-96bb414f27e7" />
+
+The figures display valuable information regarding developers and relates their fields, salaries, work experience as well as correlation between tech stacks.
+
+<img width="1527" height="792" alt="Image" src="https://github.com/user-attachments/assets/21cfcf5a-dd6f-4043-91c0-1aa4c2d612d8" />
+
+The sidebar allows users to apply filters of their choice and watch the graphs change dynamically based on chosen filters (country,experience,field etc.).
+
+<img width="360" height="597" alt="Image" src="https://github.com/user-attachments/assets/be0f3930-c473-4251-87b1-30af7845d0e4" />
+
 ## Technology Stack
 
-- Python 3.10-3.12
+- Python 3.10-3.12 (higher versions may run into issues)
 - Pandas and NumPy for data processing
 - Plotly for interactive visualizations (HTML and PNG via Kaleido)
 - Matplotlib for EDA charts (missing values heatmap)
@@ -101,10 +115,12 @@ pytest
 
 All 33 unit tests cover data cleaning, transformation, feature engineering, configuration, and utility functions.
 
-## Troubleshooting
+## Note
 
-**Plotly/Kaleido static export fails**: Make sure kaleido 0.1.0.post1 is installed (not 0.2.x, which hangs on Windows). If running on headless Linux, use `xvfb-run python main.py --stage visualize`.
+Both the pre-processed and post-processed datasets are too large to be pushed on github due to their enormous size so the project files do not contain these.
+The original, unprocessed dataset.csv files need to be present in the data/raw/ directory for main.py to work, these can be downloaded from: 
+[Stack Overflow Survey Dataset 2025](https://www.kaggle.com/datasets/edoardogalli/stack-overflow-annual-developer-survey-2025?select=survey_results_public.csv)
+( A txt file with the above link is present in that directory in case users miss this ).
 
-**Streamlit ModuleNotFoundError**: Make sure you are running pip install inside your activated virtual environment.
-
-**MergeError during feature engineering**: Run the pipeline stages in order (divide, clean, transform, features) so the split schemas align before merging.
+The final project directories' structure is retained for clarity ( main.py will generate and populate them even if they are not present).
+Make sure to run main.py before running the dashboard.
