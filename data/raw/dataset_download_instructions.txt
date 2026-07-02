@@ -1,0 +1,21 @@
+STACK OVERFLOW 2025 SURVEY DATASET DOWNLOAD INSTRUCTIONS
+======================================================
+
+The raw Stack Overflow 2025 Developer Survey dataset files are excluded from this Git repository because their file size exceeds GitHub's default push limit of 100 MB (the main CSV is over 140 MB). 
+
+To run this pipeline, you must download the files manually.
+
+INSTRUCTIONS:
+1. Visit the following Kaggle link:
+   https://www.kaggle.com/datasets/edoardogalli/stack-overflow-annual-developer-survey-2025?select=survey_results_public.csv
+
+2. Download the following two files:
+   - survey_results_public.csv  (The survey responses)
+   - survey_results_schema.csv  (The survey schema questions)
+
+3. Place both downloaded CSV files inside the data/raw/ directory:
+   data/raw/survey_results_public.csv
+   data/raw/survey_results_schema.csv
+
+Once the raw files are placed in that folder, you can run the full pipeline using:
+   python main.py
